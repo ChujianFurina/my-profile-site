@@ -1,0 +1,19 @@
+services:
+  web:
+    build: .
+    image: profile-web:1.0
+    expose:
+      - "80"
+    networks:
+      - appnet
+  proxy:
+    image: nginx:1.27-alpine
+    ports:
+      - "12345:80"
+    volumes:
+      - ./proxy/default.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - appnet
+networks:
+  appnet:
+    driver: bridge
